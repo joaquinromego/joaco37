@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 04: Impares y su suma</title>
+    <style>
+        body { font-family: 'Consolas', monospace; margin: 30px; background-color: #e9ecef; color: #343a40; }
+        .container { 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+            /* AJUSTE CLAVE: Ancho más pequeño y centrado */
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: #007bff; border-bottom: 3px double #007bff; padding-bottom: 10px; margin-bottom: 25px; text-align: center; }
+        .array-info { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; margin-bottom: 20px; font-weight: bold; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; transition: background-color 0.3s; }
+        button:hover { background-color: #218838; }
+        .result-box { margin-top: 25px; border-top: 2px solid #ccc; padding-top: 15px; }
+        h2 { color: #dc3545; border-left: 5px solid #dc3545; padding-left: 10px; margin-top: 20px; }
+        .impar { color: #6f42c1; font-weight: bold; }
+        .item { padding: 5px 0; border-bottom: 1px dotted #e9ecef; }
+        .suma { font-size: 1.2em; border-top: 2px solid #6f42c1; padding: 10px 0; margin-top: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EJERCICIO 04: IMPARES Y SU SUMA</h1>
+        <div class="array-info">Array de Ejemplo: [15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</div>
+
+        <button onclick="ejecutarEjercicio04()">Analizar Impares</button>
+
+        <div id="output-ej04" class="result-box">
+            <h2>Valores Impares Encontrados:</h2>
+            </div>
+    </div>
+
+    <script>
+        function ejecutarEjercicio04() {
+            const miArray = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+            const outputElement = document.getElementById('output-ej04');
+            let sumaImpares = 0;
+            let output = '<h2>Valores Impares Encontrados:</h2>';
+
+            for (let i = 0; i < miArray.length; i++) {
+                if (miArray[i] % 2 !== 0) { // Verifica si es impar
+                    sumaImpares += miArray[i]; // Acumula la suma
+                    output += `<p class="item">Índice ${i}: Valor <span class="impar">${miArray[i]}</span></p>`;
+                }
+            }
+
+            output += `<p class="suma">SUMA TOTAL DE IMPARES: <span class="impar" style="font-size: 1.5em;">${sumaImpares}</span></p>`;
+            outputElement.innerHTML = output;
+        }
+    </script>
+</body>
+</html>
